@@ -23,13 +23,13 @@
 
 ## 技术栈
 
-| 组件 | 技术 | 说明 |
-|------|------|------|
-| 异步运行时 | Tokio | Rust 标准异步运行时 |
-| Web 框架 | Axum | 基于 Tower/Hyper，内置 WebSocket 支持 |
-| 序列化 | serde + serde_json | JSON 序列化/反序列化 |
-| 日志 | tracing | 结构化日志 |
-| 并发存储 | DashMap | 线程安全的 HashMap |
+| 组件       | 技术               | 说明                                  |
+| ---------- | ------------------ | ------------------------------------- |
+| 异步运行时 | Tokio              | Rust 标准异步运行时                   |
+| Web 框架   | Axum               | 基于 Tower/Hyper，内置 WebSocket 支持 |
+| 序列化     | serde + serde_json | JSON 序列化/反序列化                  |
+| 日志       | tracing            | 结构化日志                            |
+| 并发存储   | DashMap            | 线程安全的 HashMap                    |
 
 ## 项目结构
 
@@ -55,6 +55,8 @@ signaling-server-rs/
 └── ReferenceProjects/      # 参考 Java 项目
 ```
 
+[Java版信令服务器](https://github.com/icuxika/signaling-server)
+
 ## 快速开始
 
 ### 环境要求
@@ -75,14 +77,24 @@ cargo build --release
 ./target/release/signaling-server-rs
 ```
 
+### macOS 编译到`x86_64-unknown-linux-musl`
+
+注意项目目录下的配置文件内容`.cargo/config.toml`
+
+```bash
+# 安装macOS-Linux跨平台编译器
+brew install filosottile/musl-cross/musl-cross
+cargo build --release --target x86_64-unknown-linux-musl
+```
+
 ### 配置
 
 通过环境变量配置服务器：
 
-| 环境变量 | 说明 | 默认值 |
-|----------|------|--------|
-| `SERVER_PORT` | 服务器监听端口 | `5010` |
-| `HEARTBEAT_INTERVAL_SECS` | 心跳检测间隔（秒） | `30` |
+| 环境变量                  | 说明               | 默认值 |
+| ------------------------- | ------------------ | ------ |
+| `SERVER_PORT`             | 服务器监听端口     | `5010` |
+| `HEARTBEAT_INTERVAL_SECS` | 心跳检测间隔（秒） | `30`   |
 
 示例：
 
@@ -101,10 +113,10 @@ ws://localhost:5010/websocket?token=<token>&clientType=<clientType>
 
 ### 参数说明
 
-| 参数 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `token` | String | 是 | 认证令牌 |
-| `clientType` | Integer | 是 | 客户端类型 |
+| 参数         | 类型    | 必填 | 说明       |
+| ------------ | ------- | ---- | ---------- |
+| `token`      | String  | 是   | 认证令牌   |
+| `clientType` | Integer | 是   | 客户端类型 |
 
 ### 消息格式
 
@@ -121,13 +133,13 @@ ws://localhost:5010/websocket?token=<token>&clientType=<clientType>
 
 ### 消息类型
 
-| Code | 类型 | 说明 |
-|------|------|------|
-| 0 | AFTER_CONNECTION_ESTABLISHED | 建立连接后发送在线用户列表 |
-| 1 | UPDATE_ONLINE_USER | 更新在线用户列表 |
-| 11 | SEND_LOCAL_DESCRIPTION | 发送本地描述 (SDP Offer) |
-| 12 | RECEIVE_LOCAL_DESCRIPTION | 接收本地描述 (SDP Answer) |
-| 13 | SEND_CANDIDATE | 传递 ICE Candidate |
+| Code | 类型                         | 说明                       |
+| ---- | ---------------------------- | -------------------------- |
+| 0    | AFTER_CONNECTION_ESTABLISHED | 建立连接后发送在线用户列表 |
+| 1    | UPDATE_ONLINE_USER           | 更新在线用户列表           |
+| 11   | SEND_LOCAL_DESCRIPTION       | 发送本地描述 (SDP Offer)   |
+| 12   | RECEIVE_LOCAL_DESCRIPTION    | 接收本地描述 (SDP Answer)  |
+| 13   | SEND_CANDIDATE               | 传递 ICE Candidate         |
 
 ## WebRTC 信令流程
 
@@ -181,11 +193,11 @@ RUST_LOG=signaling_server_rs=debug cargo run
 
 ## 性能对比
 
-| 指标 | Java 版本 | Rust 版本 |
-|------|-----------|-----------|
-| 内存占用 | ~100MB+ (JVM) | ~10MB |
-| 启动时间 | ~2-3s | <100ms |
-| 二进制大小 | 需 JRE | 单文件 ~10MB |
+| 指标       | Java 版本     | Rust 版本    |
+| ---------- | ------------- | ------------ |
+| 内存占用   | ~100MB+ (JVM) | ~10MB        |
+| 启动时间   | ~2-3s         | <100ms       |
+| 二进制大小 | 需 JRE        | 单文件 ~10MB |
 
 ## 许可证
 
